@@ -1,0 +1,1165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+
+:root {
+    /* Braun / Dieter Rams Palette */
+    --bg-color: #f2f2ef;
+    /* Desk surface */
+    --chassis-bg: #e6e6e2;
+    /* Off-white plastic chassis */
+    --panel-bg: #dcdcd8;
+    /* Slightly darker inset panel */
+    --text-primary: #111111;
+    /* Deep stark black */
+    --text-secondary: #555555;
+    /* Dark grey for secondary text */
+
+    /* Functional Accents */
+    --accent-red: #ff3b30;
+    /* For active/alert states */
+    --accent-orange: #ff9500;
+    /* Warning/secondary active */
+    --accent-yellow: #ffcc00;
+    /* Subtle active */
+    --accent-blue: #007aff;
+    /* Primary action */
+    --accent-green: #34c759;
+    /* Success/Play */
+
+    /* Physical Elements */
+    --btn-face: #f8f8f6;
+    /* Clean button faces */
+    --btn-side: #cccccc;
+    /* Subtle button drop shadows/edges */
+    --knob-cap: #333333;
+    /* Dark matte knobs */
+    --knob-mark: #ffffff;
+    /* White marks on knobs */
+
+    --grid-gap: 8px;
+    /* More generous spacing */
+    --pad-size: 38px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    background-color: var(--chassis-bg);
+    padding: 4rem 3rem;
+    border-radius: 8px;
+    /* Slightly softer corners */
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.05),
+        0 10px 15px rgba(0, 0, 0, 0.1),
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        inset 0 2px 3px rgba(255, 255, 255, 0.8),
+        /* Subtle top highlight */
+        inset 0 -1px 2px rgba(0, 0, 0, 0.05);
+    /* Subtle bottom shadow */
+    width: 100%;
+    max-width: 1280px;
+    /* Wider for larger signatures */
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    /* Very faint edge */
+    display: flex;
+    flex-direction: column;
+}
+
+.main-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+.sequencer-container {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Remove screw heads - replace with clean layout */
+
+header {
+    text-align: left;
+    margin-bottom: 3rem;
+    padding-bottom: 0.5rem;
+    /* Thin, precise dividing line instead of thick border */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.1;
+}
+
+h1 span {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-top: 4px;
+    text-transform: lowercase;
+    /* Dieter Rams often used lowercase for secondary text */
+}
+
+.controls-top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem 2rem;
+    background: var(--panel-bg);
+    border-radius: 4px;
+    /* Slight rounding */
+    /* Strict, sharp inner shadow for a recessed panel look */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.pattern-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 4px;
+    height: 48px;
+    width: 120px;
+}
+
+.pattern-btn {
+    background: var(--btn-face);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.65rem;
+    cursor: pointer;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: all 0.1s;
+}
+
+.pattern-btn:hover {
+    background: #fff;
+    color: var(--text-primary);
+}
+
+.pattern-btn.active {
+    background: var(--text-primary);
+    color: var(--bg-color);
+    border-color: var(--text-primary);
+}
+
+/* Base transport button */
+.control-btn {
+    background: var(--btn-face);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+    padding: 0;
+    width: auto;
+    min-width: 80px;
+    height: 48px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    /* Clean, physical drop shadow */
+    box-shadow:
+        0 3px 0 var(--btn-side),
+        0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.control-btn:hover {
+    background: #ffffff;
+}
+
+.control-btn:active,
+.control-btn.active {
+    transform: translateY(3px);
+    box-shadow:
+        0 0 0 var(--btn-side),
+        0 1px 2px rgba(0, 0, 0, 0.1);
+    background: #eaeaea;
+}
+
+.square-btn {
+    width: 48px;
+    min-width: 48px;
+}
+
+.square-btn .icon {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* Transport control group spacing */
+.transport-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Top bar text labels */
+.tempo-control label,
+.time-sig-control label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.tempo-control {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--text-primary);
+}
+
+.time-sig-control {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--text-primary);
+}
+
+.time-select {
+    background: var(--bg-color);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    /* Slight elevation, not inset */
+    transition: all 0.1s;
+}
+
+.time-select:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+.time-select:focus {
+    border-color: var(--accent-blue);
+}
+
+/* Custom range slider mimicking Braun linear controls */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    height: 4px;
+    /* Thinner track */
+    background: #d0d0ce;
+    border-radius: 2px;
+    outline: none;
+    position: relative;
+    top: 5px;
+    /* Alignment adjustment */
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 24px;
+    background: var(--bg-color);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    border-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+#tempo-val {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    font-size: 0.85rem !important;
+}
+
+/* The Grid */
+.sequencer-grid {
+    display: grid;
+    grid-template-columns: 120px repeat(16, 1fr);
+    gap: var(--grid-gap);
+    overflow-x: auto;
+    padding: 24px;
+    background: var(--panel-bg);
+    border-radius: 4px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.track-name {
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-transform: lowercase;
+    /* Dieter Rams signature style */
+    letter-spacing: 0.5px;
+}
+
+/* The Pads - "Chiclet" Style */
+.pad {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--btn-face);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+    /* Subtle physical depth */
+    transition: background-color 0.1s, transform 0.1s, box-shadow 0.1s;
+}
+
+/* Alternating Colors for beat groups (Flat, subtle matte values) */
+.pad.pad-color-a {
+    background: #fbfbfb;
+    /* Bright white/grey */
+}
+
+.pad.pad-color-b {
+    background: #ededed;
+    /* Slightly inset darker off-white group */
+}
+
+/* LED Indicator (Pseudo-element) -> Changed to a clean, flat functional dot */
+.pad::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background-color: transparent;
+    border-radius: 50%;
+    transition: background-color 0.05s;
+}
+
+/* Active Logic (Pattern Set) - Crisp primary color */
+.pad.active {
+    background: var(--text-primary);
+    /* Base active color is stark black */
+    border-color: var(--text-primary);
+}
+
+.pad.active::after {
+    background-color: var(--accent-orange);
+    /* Vibrant functional dot indicator */
+}
+
+.pad:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* Playing Highlight (Sequencer Running) */
+.pad.playing {
+    border: 2px solid var(--accent-blue) !important;
+    background-color: var(--accent-blue);
+}
+
+/* Beat markers specific spacing logic if needed, 
+   but color alternation handles visual grouping now. 
+*/
+
+@media (max-width: 900px) {
+    .sequencer-grid {
+        grid-template-columns: 60px repeat(16, minmax(25px, 1fr));
+    }
+}
+
+/* Velocity Overlay */
+.velocity-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.9);
+    /* Darker background */
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+    transition: opacity 0.1s;
+    opacity: 1;
+}
+
+.velocity-overlay.hidden {
+    opacity: 0;
+}
+
+.velocity-bar {
+    width: 20px;
+    height: 100px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.velocity-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    /* Dynamic */
+    background: linear-gradient(to top, var(--accent-orange), var(--accent-red));
+    transition: height 0.05s linear;
+}
+
+.velocity-value {
+    color: var(--accent-white);
+    font-size: 0.8rem;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Dynamic Velocity Styles for Pads */
+.pad {
+    --vel: 0;
+    /* Default velocity 0 (off) */
+}
+
+/* When active, show velocity via opacity and glow intensity */
+/* Base active style is now handled dynamically in JS, 
+   but we keep the logic for ::after element */
+
+.pad.active::after {
+    /* LED brightness scales with velocity */
+    opacity: var(--vel);
+    box-shadow: 0 0 calc(5px * var(--vel)) var(--led-red-on), 0 0 calc(10px * var(--vel)) var(--led-red-on);
+}
+
+/* ================================ */
+/* Kick Shaper Modal                */
+/* ================================ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: opacity 0.25s ease;
+    opacity: 1;
+}
+
+.modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: linear-gradient(160deg, #2a2a2a 0%, #1a1a1a 100%);
+    border: 1px solid #444;
+    border-radius: 6px;
+    width: 95%;
+    max-width: 960px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: modal-in 0.3s ease;
+}
+
+@keyframes modal-in {
+    from {
+        transform: scale(0.92) translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid #333;
+}
+
+.modal-header h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 #000;
+}
+
+.close-btn {
+    background: none;
+    border: 1px solid #555;
+    color: var(--accent-white);
+    font-size: 1.5rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    background: rgba(255, 77, 77, 0.2);
+    border-color: var(--accent-red);
+}
+
+.modal-body {
+    padding: 1.2rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Section Groups */
+.section-group {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+}
+
+.section-group h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: var(--accent-orange);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #333;
+}
+
+/* Controls Layout */
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.oscillators-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.osc-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.6rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    transition: border-color 0.15s;
+}
+
+.osc-row:hover {
+    border-color: #444;
+}
+
+.osc-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    color: var(--accent-yellow);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 18px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.osc-select {
+    background: #111;
+    color: var(--accent-white);
+    border: 1px solid #444;
+    border-radius: 2px;
+    padding: 3px 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+    min-width: 70px;
+}
+
+.osc-select:hover,
+.osc-select:focus {
+    border-color: var(--accent-orange);
+}
+
+/* Smaller knobs inside osc rows */
+.osc-row .knob-wrapper {
+    gap: 3px;
+}
+
+.osc-row .knob {
+    width: 40px;
+    height: 40px;
+}
+
+.osc-row .label {
+    font-size: 0.5rem;
+}
+
+/* Inline punch toggle in osc row */
+.osc-punch-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.osc-punch-wrapper input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 18px;
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s, border-color 0.2s;
+    outline: none;
+}
+
+.osc-punch-wrapper input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    background: #666;
+    border-radius: 50%;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.osc-punch-wrapper input[type="checkbox"]:checked {
+    background: rgba(255, 77, 77, 0.3);
+    border-color: var(--accent-red);
+}
+
+.osc-punch-wrapper input[type="checkbox"]:checked::after {
+    transform: translateX(14px);
+    background: var(--accent-red);
+    box-shadow: 0 0 4px rgba(255, 77, 77, 0.5);
+}
+
+.osc-punch-wrapper label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.5rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.control-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.control-unit>label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.control-unit select {
+    background: var(--bg-color);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.control-unit select:hover,
+.control-unit select:focus {
+    border-color: var(--accent-blue);
+}
+
+/* ================================ */
+/* Rotary Knob Controls             */
+/* ================================ */
+
+.knob-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+}
+
+.knob-wrapper>.label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    text-transform: lowercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.knob {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--knob-cap);
+    border: 1px solid rgba(0, 0, 0, 0.8);
+    cursor: grab;
+    position: relative;
+    /* Clean, physical object drop shadow */
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: transform 0.1s;
+}
+
+.knob:hover {
+    transform: scale(1.02);
+}
+
+.knob:active {
+    cursor: grabbing;
+}
+
+/* Indicator stripe on knob */
+.knob::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 14px;
+    background: var(--knob-mark);
+    border-radius: 1px;
+    /* Rotation is applied via JS transform on the .knob element */
+}
+
+/* Base track removed for cleaner look, Dieter Rams style */
+.knob-wrapper::before {
+    display: none;
+}
+
+/* Value tooltip on knob drag */
+.knob-tooltip {
+    position: fixed;
+    background: var(--text-primary);
+    color: var(--accent-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    z-index: 3000;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ================================ */
+/* Gameboy Pattern Drop Screen      */
+/* ================================ */
+
+.gameboy-screen-wrapper {
+    background: var(--panel-bg);
+    border-radius: 8px;
+    padding: 20px 16px;
+    box-shadow:
+        4px 8px 24px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.gameboy-controls {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Rams Power Switch */
+.power-switch-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+}
+
+.power-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.power-label.active {
+    color: var(--accent-green);
+}
+
+.switch-track {
+    width: 36px;
+    height: 16px;
+    border-radius: 8px;
+    background: #b5b0a8;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.switch-track.on {
+    background: var(--accent-green);
+}
+
+.switch-handle {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: left 0.2s ease;
+}
+
+.switch-track.on .switch-handle {
+    left: 22px;
+}
+
+.gameboy-branding-bottom {
+    margin-top: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.45rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.screen-bezel {
+    background: #d4cfc7;
+    /* Rams bezel color */
+    padding: 6px;
+    border-radius: 6px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.5);
+    flex: 1;
+    /* Stretch to fill wrapper height */
+    width: 132px;
+    display: flex;
+    justify-content: center;
+}
+
+.gameboy-screen {
+    width: 120px;
+    height: 100%;
+    background: #dcd8cf;
+    /* Rams screen color */
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Scanlines and other overlays can be added here if needed */
+
+#pattern-drop-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.legend-item {
+    width: 32px;
+    height: 18px;
+    border-radius: 2px;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s;
+}
+
+.legend-item.active {
+    box-shadow: 0 0 8px currentColor;
+}
+
+@media (max-width: 1200px) {
+    .main-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.knob-tooltip.hidden {
+    display: none;
+}
+
+/* ================================ */
+/* Punch Toggle Switch              */
+/* ================================ */
+
+.toggle-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.toggle-wrapper input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 36px;
+    height: 20px;
+    background: #dcdcd8;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s, border-color 0.2s;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.toggle-wrapper input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-wrapper input[type="checkbox"]:checked {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+}
+
+.toggle-wrapper input[type="checkbox"]:checked::after {
+    transform: translateX(16px);
+    background: #ffffff;
+}
+
+.toggle-wrapper label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Track name cursor for kick */
+.track-name.clickable {
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.track-name.clickable:hover {
+    color: var(--accent-blue);
+}
+
+/* Tune/Level Input Field */
+.tune-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.tune-input {
+    width: 48px;
+    background: var(--bg-color);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 2px;
+    padding: 2px 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.tune-input:focus {
+    border-color: var(--accent-blue);
+}
+
+.tune-input::-webkit-inner-spin-button,
+.tune-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.tune-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Clickable track name for finger drumming */
+.track-name.clickable-select {
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.track-name.clickable-select:hover {
+    color: var(--accent-blue);
+}
+
+/* Track header layout for instrument select */
+.track-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.instrument-select {
+    background: var(--bg-color);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    padding: 2px 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.instrument-select:hover,
+.instrument-select:focus {
+    border-color: var(--accent-blue);
+}
+
+/* Responsive modal */
+@media (max-width: 600px) {
+    .modal-content {
+        width: 95%;
+    }
+
+    .knob {
+        width: 44px;
+        height: 44px;
+    }
+
+    .controls-row {
+        gap: 0.8rem;
+    }
+
+    .osc-row {
+        gap: 0.8rem;
+    }
+
+    .osc-label {
+        min-width: 40px;
+        font-size: 0.6rem;
+    }
+}
